@@ -135,6 +135,12 @@
   /* ── Chapter 8: schools embed overrides ── */
   #ch8-app { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:16px 0; background:#f6f7fb; }
   #ch8-app header { position:relative !important; z-index:1 !important; }
+  .feedback{margin-top:72px;margin-bottom:36px;padding-top:24px;border-top:2px solid var(--ink);scroll-margin-top:64px}
+  .feedback h2{margin-top:0}
+  .feedback .lede{font-size:16px}
+  .feedback-frame{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .feedback-frame iframe{display:block;width:100%;min-height:700px;border:0}
+  .feedback-link{font-size:13px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -149,6 +155,7 @@
     <a href="#ch6" data-sec="ch6" data-i18n="nav6"></a>
     <a href="#ch7" data-sec="ch7" data-i18n="nav7"></a>
     <a href="#ch8" data-sec="ch8" data-i18n="nav8"></a>
+    <a href="#feedback" data-sec="feedback" data-i18n="navFeedback"></a>
   </nav>
   <div class="lang" id="lang"><button data-l="uk">УКР</button><button data-l="en">ENG</button></div>
 </div></header>
@@ -1453,8 +1460,20 @@ loadData();
 </div>
   <p class="foot" data-i18n="ch8Foot"></p>
 </section>
+<section id="feedback" class="wrap feedback">
+  <h2 data-i18n="feedbackTitle"></h2>
+  <p class="lede" data-i18n="feedbackLede"></p>
+  <div class="feedback-frame">
+    <iframe data-tally-src="https://tally.so/embed/zEDPW1?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+      loading="lazy" width="100%" height="900" title="NMT project feedback / Відгук про проєкт НМТ"></iframe>
+  </div>
+  <p class="feedback-link"><a href="https://tally.so/r/zEDPW1" target="_blank" rel="noopener noreferrer" data-i18n="feedbackDirect"></a></p>
+</section>
 </main>
 <footer class="wrap" data-i18n="footer"></footer>
+<script>
+(()=>{const d=document,w="https://tally.so/widgets/embed.js",v=()=>{if(typeof Tally!=="undefined"){Tally.loadEmbeds();return;}d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e=>{e.src=e.dataset.tallySrc;});};if(typeof Tally!=="undefined")v();else if(!d.querySelector('script[src="'+w+'"]')){const s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}})();
+</script>
 
 <script data-goatcounter="https://makschekulaev.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
@@ -1666,7 +1685,7 @@ uk:{
  f6c_tblSum:`Показати таблицю архетипів`,
  th6:{group:`Група`,n:`n`,balanced:`Збалансований`,stem:`STEM-пік`,hum:`Гуманіт. пік`,elec:`Предметник`,mixed:`Змішаний`},
  f6c_f:`Збалансований: розкид ≤ 15 б. STEM-пік: нахил ≥ 20 і математика найвища. Гуманіт. пік: нахил ≤ −20 і Укр чи Іст перевищує Мат на ≥ 20. Предметник: предмет за вибором − середнє 3 обов'язкових ≥ 20. Змішаний: решта.`,
- nav7:`Розділ 7`, nav8:`Розділ 8`,
+ nav7:`Розділ 7`, nav8:`Розділ 8`, navFeedback:`Відгук`,
  ch7Kick:`Приватні школи: чи краща якість?`,
  ch7H:`Приватні школи (без онлайн) випереджають міські на ~4 бали медіани, але розрив здебільшого пояснюється добором учнів`,
  ch7Lede:`Порівняння шкіл за типом засновника: приватні, міські, держ./обл. спеціалізовані та сільські/громадські. Коледжі та ПТУ виключено. Мінімум 10 випускників. Великі онлайн-школи (Оптіма, Атмосферна та ін.) виділено окремо, бо працюють на масовість, а не на якість.`,
@@ -1692,6 +1711,9 @@ uk:{
  ch8H:`Найкращі школи України за результатами НМТ 2022–2026`,
  ch8Lede:`Повний інтерактивний рейтинг шкіл за результатами НМТ. Пошук за назвою, фільтри за областю, типом засновника, предметом. Порівняння років та динаміка кожної школи.`,
  ch8Foot:`Дані: відкриті файли УЦОЯО про НМТ 2022–2026, лише випускники поточного року.`,
+ feedbackTitle:`Залиште відгук`,
+ feedbackLede:`Який розділ був найцікавішим, а який — найменш цікавим? Поділіться враженнями, щоб допомогти покращити проєкт. Електронна пошта необов’язкова.`,
+ feedbackDirect:`Відкрити форму окремо`,
  footer:`Дані: відкриті файли НМТ 2022–2026. Усі показники — описові; причини змін у даних не вимірюються.`
 },
 en:{
@@ -1839,7 +1861,7 @@ en:{
  f6c_tblSum:`Show archetype table`,
  th6:{group:`Group`,n:`n`,balanced:`Balanced`,stem:`STEM Spike`,hum:`Hum. Spike`,elec:`Elec. Specialist`,mixed:`Mixed`},
  f6c_f:`Balanced: spread ≤ 15. STEM Spike: tilt ≥ 20 and Math is highest. Hum. Spike: tilt ≤ −20 and Ukr or Hist exceeds Math by ≥ 20. Specialist: elective − mean of 3 mandatory ≥ 20. Mixed: everything else.`,
- nav7:`Chapter 7`, nav8:`Chapter 8`,
+ nav7:`Chapter 7`, nav8:`Chapter 8`, navFeedback:`Feedback`,
  ch7Kick:`Private schools: is the quality better?`,
  ch7H:`Private schools (excl. online) lead municipal ones by ~4 median points, but the gap is largely explained by student selection`,
  ch7Lede:`Comparison of schools by founder type: private, municipal, state/regional specialized, and rural/hromada. Colleges and vocational schools excluded. Minimum 10 graduates. Large online schools (Optima, Atmosferna, etc.) are shown separately — they operate for scale, not quality.`,
@@ -1865,6 +1887,9 @@ en:{
  ch8H:`Ukraine's best schools by NMT results, 2022–2026`,
  ch8Lede:`Full interactive school ranking by NMT results. Search by name, filter by oblast, founder type, subject. Year-over-year comparison and individual school trend.`,
  ch8Foot:`Source: open data from the Ukrainian Center for Educational Quality Assessment, NMT 2022–2026, current-year graduates only.`,
+ feedbackTitle:`Share your feedback`,
+ feedbackLede:`Which section did you find most and least interesting? Tell us what you think to help improve the project. Email is optional.`,
+ feedbackDirect:`Open the form separately`,
  footer:`Data: open NMT files 2022–2026. All figures are descriptive; the data do not measure the causes of the changes.`
 }};
 const t = k => { const v = I18N[LANG][k]; return typeof v==='function' ? v() : v; };
