@@ -4,19 +4,20 @@
 <meta charset="utf-8">
 <title>НМТ 2022–2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Досліджуйте відкриті дані НМТ: зміни за роками, регіональні відмінності, профілі балів і результати шкіл. Безкоштовний інтерактивний проєкт.">
+<meta name="description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="uk_UA">
-<meta property="og:title" content="НМТ 2022–2026: інтерактивний аналіз результатів">
-<meta property="og:description" content="Досліджуйте відкриті дані НМТ: зміни за роками, регіональні відмінності, профілі балів і результати шкіл. Безкоштовний інтерактивний проєкт.">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="НМТ / NMT 2022–2026: інтерактивний аналіз / interactive data explorer">
+<meta property="og:description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
 <meta property="og:url" content="https://makschekulaev.github.io/nmt-data/">
 <meta property="og:image" content="https://makschekulaev.github.io/nmt-data/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Архетипи результатів НМТ за статтю та типом населеного пункту">
+<meta property="og:image:alt" content="Архетипи результатів НМТ за статтю та типом населеного пункту / NMT score archetypes by gender and settlement type">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="НМТ 2022–2026: інтерактивний аналіз результатів">
-<meta name="twitter:description" content="Досліджуйте відкриті дані НМТ: зміни за роками, регіональні відмінності, профілі балів і результати шкіл. Безкоштовний інтерактивний проєкт.">
+<meta name="twitter:title" content="НМТ / NMT 2022–2026: інтерактивний аналіз / interactive data explorer">
+<meta name="twitter:description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
 <meta name="twitter:image" content="https://makschekulaev.github.io/nmt-data/social-preview.png">
 <style>
   :root{--home:#1d4ed8;--abroad:#d97706;--men:#1e3a8a;--women:#0d9488;--muted:#94a3b8;
@@ -1476,8 +1477,14 @@ const SUBJ_NAMES = {
   en:{Ukr:'Ukrainian',Math:'Mathematics',Hist:'History of Ukraine',Eng:'English',Deu:'German',Bio:'Biology',Geo:'Geography',Phys:'Physics',UkrLit:'Ukrainian literature',Chem:'Chemistry',Spa:'Spanish',Fra:'French'}};
 
 let LANG = 'uk';
-try { const q = new URLSearchParams(location.search).get('lang'); const s = localStorage.getItem('nmt_lang');
-      LANG = (q==='en'||q==='uk') ? q : (s==='en'||s==='uk') ? s : 'uk'; } catch(e){}
+const languageSharePath = l => new URL(`${l}/`, document.querySelector('meta[property="og:url"]').content).pathname;
+const requestedLang = new URLSearchParams(location.search).get('lang');
+if (requestedLang==='en'||requestedLang==='uk') {
+  LANG = requestedLang;
+  history.replaceState(null, '', languageSharePath(requestedLang) + location.hash);
+} else {
+  try { const savedLang = localStorage.getItem('nmt_lang'); if (savedLang==='en'||savedLang==='uk') LANG=savedLang; } catch(e){}
+}
 const loc = () => LANG==='uk' ? 'uk-UA' : 'en-US';
 const fmt = n => n==null ? '\u2014' : Math.round(n).toLocaleString(loc());
 const num = (x,d=1) => x==null ? '\u2014' : x.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -2643,7 +2650,7 @@ function draw7(){
 }
 
 function renderAll(){ applyText(); fillSelects(); drawKPIs(); draw1A(); draw1B(); draw1C(); draw2A(); draw2B(); draw2C(); draw3(); draw4A(); draw4B(); draw5A(); draw5B(); draw5C(); draw6A(); draw6B(); draw6C(); draw7(); }
-function setLang(l){ LANG=l; try{localStorage.setItem('nmt_lang',l); const u=new URL(location.href); u.searchParams.set('lang',l); history.replaceState(null,'',u);}catch(e){} renderAll(); }
+function setLang(l){ LANG=l; try{localStorage.setItem('nmt_lang',l);}catch(e){} history.replaceState(null,'',languageSharePath(l)+location.hash); renderAll(); }
 function bindSeg(id,key,fn){ document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{ ST[key]=b.dataset.v; syncSeg(id,key); fn(); }); }
 
 decode3();
