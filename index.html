@@ -1553,8 +1553,8 @@ uk:{
  ch1Lede:()=>`Реєстрації в Україні зросли з ${fmt(F.dom_reg)} у 2022 році до ${fmt(Lp.dom_reg)} у 2026-му, тоді як кількість шкіл, з яких є хоча б один учасник, скоротилася з ${fmt(F.schools)} до ${fmt(Lp.schools)}. Загальна кількість реєстрацій збільшилася на ${fmt(K.regGrow)}: випускники минулих років додали ${fmt(K.pastGrow)} учасників, а учасники віком 24+ — ${fmt(K.a24Grow)} (ці дві групи частково збігаються).`,
  f1a_t:`Реєстрації в Україні зростали, а за кордоном — скорочувалися`,
  f1a_s:`Учасники за місцем проходження тесту. Дві панелі мають різні шкали. Позначки праворуч показують зміну 2022 → 2026, підписи зверху — кількість шкіл із хоча б одним учасником.`,
- reg:`Зареєстровано`, showed:`З’явилися`, schools:`шкіл`, abroadShare:`за кордоном`,
- f1a_f:`Школи рахуємо за назвою та місцем розташування, бо у файлах 2022–2024 років немає коду закладу.`,
+ reg:`Зареєстровано`, showed:`З’явилися`, schools:`шкіл`, abroadShare:`за кордоном`, na:`н/д`, naReg:`зареєстровано`,
+ f1a_f:`Школи рахуємо за назвою та місцем розташування, бо у файлах 2022–2024 років немає коду закладу. Дані «З’явилися» за 2023 і 2024 роки недоступні: у цих файлах не позначено, хто не прийшов на тест. У цьому режимі порожні сірі маркери з підписом «н/д» показують кількість зареєстрованих — верхню межу.`,
  panelDom:`В Україні`, panelAbr:`За кордоном`,
  f1b_t:`Кількість чоловіків віком 24+ зростала швидше, ніж жінок віком 24+`,
  v_age24:`Вік 24+ (усі категорії)`, v_past:`Випускники минулих років (будь-який вік)`,
@@ -1729,8 +1729,8 @@ en:{
  ch1Lede:()=>`Registrations inside Ukraine rose from ${fmt(F.dom_reg)} in 2022 to ${fmt(Lp.dom_reg)} in 2026, while the number of schools with at least one participant fell from ${fmt(F.schools)} to ${fmt(Lp.schools)}. Total registrations increased by ${fmt(K.regGrow)}: past-year graduates account for ${fmt(K.pastGrow)} of that increase and participants aged 24+ for ${fmt(K.a24Grow)} (the two groups overlap).`,
  f1a_t:`Domestic registrations rose while abroad registrations fell`,
  f1a_s:`Participants by place of exam. The two panels use different scales. Badges show the change from 2022 to 2026; labels on top show schools with at least one participant.`,
- reg:`Registered`, showed:`Showed up`, schools:`schools`, abroadShare:`abroad`,
- f1a_f:`Schools are counted by name and location because the 2022–2024 files have no school ID.`,
+ reg:`Registered`, showed:`Showed up`, schools:`schools`, abroadShare:`abroad`, na:`n/a`, naReg:`registered`,
+ f1a_f:`Schools are counted by name and location because the 2022–2024 files have no school ID. “Showed up” is not available for 2023 and 2024: those files do not mark who missed the exam. In that view, hollow grey markers labelled n/a show the registered count, an upper bound.`,
  panelDom:`Domestic`, panelAbr:`Abroad`,
  f1b_t:`The number of men aged 24+ grew faster than the number of women aged 24+`,
  v_age24:`Age 24+ (all categories)`, v_past:`Past-year graduates (any age)`,
@@ -1935,14 +1935,22 @@ function drawKPIs(){
 }
 function draw1A(){
   const P = DATA.participation, mode = ST.mode1a, nr = narrow();
-  const dom = P.map(p=>mode==='reg'?p.dom_reg:p.dom_showed), abr = P.map(p=>mode==='reg'?p.abr_reg:p.abr_showed);
+  // 2023–2024 files do not flag no-shows, so "showed up" is unknown there: plot a gap, plus a hollow n/a marker at the registered count
+  const na = P.map(p=>mode==='showed'&&!p.noshow_valid);
+  const dom = P.map((p,i)=>na[i]?null:(mode==='reg'?p.dom_reg:p.dom_showed)), abr = P.map((p,i)=>na[i]?null:(mode==='reg'?p.abr_reg:p.abr_showed));
   const dCh = chg(dom[0],dom[4]), aCh = chg(abr[0],abr[4]);
+  const naP = P.filter((p,i)=>na[i]), naX = naP.map(p=>p.year);
+  const naTr = (key,xa,ya,panel) => ({x:naX,y:naP.map(p=>p[key]),type:'scatter',mode:'markers+text',
+     marker:{symbol:'circle-open',size:10,color:C.muted,line:{width:2}},text:naX.map(()=>t('na')),textposition:'top center',textfont:{size:11,color:C.soft},
+     customdata:naP.map(p=>fmt(p[key])),hovertemplate:`%{x}: ${t('na')} · ${t('naReg')} %{customdata}<extra>${panel}</extra>`,xaxis:xa,yaxis:ya});
   const tr = [
     {x:YEARS,y:dom,type:'scatter',mode:'lines+markers+text',line:{color:C.home,width:3},marker:{size:7},text:dom.map(fmt),textposition:'top center',textfont:{size:11},
      customdata:dom.map(fmt),hovertemplate:`%{x}: %{customdata}<extra>${t('panelDom')}</extra>`,xaxis:'x',yaxis:'y'},
     {x:YEARS,y:abr,type:'scatter',mode:'lines+markers+text',line:{color:C.abroad,width:3},marker:{size:7},
-     text:abr.map((v,i)=>`${fmt(v)}<br>${num(100*v/(dom[i]+v))}%`),textposition:'top center',textfont:{size:11},
-     customdata:abr.map((v,i)=>`${fmt(v)} (${num(100*v/(dom[i]+v))}% ${t('abroadShare')})`),hovertemplate:`%{x}: %{customdata}<extra>${t('panelAbr')}</extra>`,xaxis:'x2',yaxis:'y2'}];
+     text:abr.map((v,i)=>v==null?'':`${fmt(v)}<br>${num(100*v/(dom[i]+v))}%`),textposition:'top center',textfont:{size:11},
+     customdata:abr.map((v,i)=>v==null?'':`${fmt(v)} (${num(100*v/(dom[i]+v))}% ${t('abroadShare')})`),hovertemplate:`%{x}: %{customdata}<extra>${t('panelAbr')}</extra>`,xaxis:'x2',yaxis:'y2'}];
+  if (naX.length) tr.push(naTr('dom_reg','x','y',t('panelDom')), naTr('abr_reg','x2','y2',t('panelAbr')));
+  const domTop = Math.max(...dom.filter(v=>v!=null), ...naP.map(p=>p.dom_reg)), abrTop = Math.max(...abr.filter(v=>v!=null), ...naP.map(p=>p.abr_reg));
   const ann = YEARS.map((y,i)=>({x:y,xref:'x',y:1,yref:'paper',yanchor:'bottom',showarrow:false,font:{size:11,color:C.soft},text:`${fmt(P[i].schools)} ${t('schools')}`}));
   const badge = (xr,yr,y,txt,col,bg) => ({x:2026,xref:xr,y:y,yref:yr,xanchor:'left',xshift:nr?18:26,showarrow:false,text:`<b>${txt}</b>`,font:{size:12,color:col},bgcolor:bg,borderpad:3,bordercolor:col});
   ann.push(badge('x','y',dom[4],signed(dCh,1,'%'),C.home,'#dbeafe'));
@@ -1950,9 +1958,9 @@ function draw1A(){
   Plotly.react('c1a', tr, LAY({
     height: nr?470:500, showlegend:false, annotations:ann, margin:{l:70,r:nr?20:30,t:34,b:36},
     xaxis:AX({range:[2021.6,2026.65],dtick:1,showticklabels:false,anchor:'y'}),
-    yaxis:AX({title:{text:t('panelDom'),standoff:6},range:[0,Math.max(...dom)*1.22],domain:[0.58,0.93],tickformat:'~s'}),
+    yaxis:AX({title:{text:t('panelDom'),standoff:6},range:[0,domTop*1.22],domain:[0.58,0.93],tickformat:'~s'}),
     xaxis2:AX({range:[2021.6,2026.65],dtick:1,anchor:'y2'}),
-    yaxis2:AX({title:{text:t('panelAbr'),standoff:6},range:[0,Math.max(...abr)*1.38],domain:[0,0.40],tickformat:'~s'})}), CFG);
+    yaxis2:AX({title:{text:t('panelAbr'),standoff:6},range:[0,abrTop*1.38],domain:[0,0.40],tickformat:'~s'})}), CFG);
 }
 function draw1B(){
   const v = ST.v1b, m = YEARS.map(y=>G24(v,'M',y)), f = YEARS.map(y=>G24(v,'F',y));
