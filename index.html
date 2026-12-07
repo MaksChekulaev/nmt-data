@@ -1950,7 +1950,8 @@ function draw1A(){
      text:abr.map((v,i)=>v==null?'':`${fmt(v)}<br>${num(100*v/(dom[i]+v))}%`),textposition:'top center',textfont:{size:11},
      customdata:abr.map((v,i)=>v==null?'':`${fmt(v)} (${num(100*v/(dom[i]+v))}% ${t('abroadShare')})`),hovertemplate:`%{x}: %{customdata}<extra>${t('panelAbr')}</extra>`,xaxis:'x2',yaxis:'y2'}];
   if (naX.length) tr.push(naTr('dom_reg','x','y',t('panelDom')), naTr('abr_reg','x2','y2',t('panelAbr')));
-  const domTop = Math.max(...dom.filter(v=>v!=null), ...naP.map(p=>p.dom_reg)), abrTop = Math.max(...abr.filter(v=>v!=null), ...naP.map(p=>p.abr_reg));
+  // fixed y-scale for both views (registered >= showed up), so toggling does not rescale the axes
+  const domTop = Math.max(...P.map(p=>p.dom_reg)), abrTop = Math.max(...P.map(p=>p.abr_reg));
   const ann = YEARS.map((y,i)=>({x:y,xref:'x',y:1,yref:'paper',yanchor:'bottom',showarrow:false,font:{size:11,color:C.soft},text:`${fmt(P[i].schools)} ${t('schools')}`}));
   const badge = (xr,yr,y,txt,col,bg) => ({x:2026,xref:xr,y:y,yref:yr,xanchor:'left',xshift:nr?18:26,showarrow:false,text:`<b>${txt}</b>`,font:{size:12,color:col},bgcolor:bg,borderpad:3,bordercolor:col});
   ann.push(badge('x','y',dom[4],signed(dCh,1,'%'),C.home,'#dbeafe'));
