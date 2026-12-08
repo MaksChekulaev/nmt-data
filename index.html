@@ -4,6 +4,23 @@
 <meta charset="utf-8">
 <title>НМТ 2022–2026</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Inline favicon keeps the icon stable after switching to /uk/ or /en/. -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M14 48V17M14 48h37' fill='none' stroke='%23e2e8f0' stroke-linecap='round' stroke-width='3'/%3E%3Cpath d='M21 43V34h7v9zm12 0V28h7v15zm12 0V23h7v20z' fill='%2338bdf8'/%3E%3Cpath d='m19 29 12-8 11 4 11-11' fill='none' stroke='%23fbbf24' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3Ccircle cx='53' cy='14' r='3' fill='%23fbbf24'/%3E%3C/svg%3E">
+<meta name="description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="uk_UA">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:title" content="НМТ / NMT 2022–2026: інтерактивний аналіз / interactive data explorer">
+<meta property="og:description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
+<meta property="og:url" content="https://makschekulaev.github.io/nmt-data/">
+<meta property="og:image" content="https://makschekulaev.github.io/nmt-data/social-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Архетипи результатів НМТ за статтю та типом населеного пункту / NMT score archetypes by gender and settlement type">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="НМТ / NMT 2022–2026: інтерактивний аналіз / interactive data explorer">
+<meta name="twitter:description" content="Інтерактивний аналіз відкритих даних НМТ 2022–2026. Explore Ukraine’s NMT data: score profiles, regional trends and school results. Free project.">
+<meta name="twitter:image" content="https://makschekulaev.github.io/nmt-data/social-preview.png">
 <style>
   :root{--home:#1d4ed8;--abroad:#d97706;--men:#1e3a8a;--women:#0d9488;--muted:#94a3b8;
         --ink:#0f172a;--text:#334155;--soft:#64748b;--line:#e2e8f0;--panel:#f8fafc;}
@@ -120,6 +137,12 @@
   /* ── Chapter 8: schools embed overrides ── */
   #ch8-app { border:1px solid var(--line); border-radius:10px; overflow:hidden; margin:16px 0; background:#f6f7fb; }
   #ch8-app header { position:relative !important; z-index:1 !important; }
+  .feedback{margin-top:72px;margin-bottom:36px;padding-top:24px;border-top:2px solid var(--ink);scroll-margin-top:64px}
+  .feedback h2{margin-top:0}
+  .feedback .lede{font-size:16px}
+  .feedback-frame{background:#fff;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .feedback-frame iframe{display:block;width:100%;min-height:700px;border:0}
+  .feedback-link{font-size:13px;margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -134,6 +157,7 @@
     <a href="#ch6" data-sec="ch6" data-i18n="nav6"></a>
     <a href="#ch7" data-sec="ch7" data-i18n="nav7"></a>
     <a href="#ch8" data-sec="ch8" data-i18n="nav8"></a>
+    <a href="#feedback" data-sec="feedback" data-i18n="navFeedback"></a>
   </nav>
   <div class="lang" id="lang"><button data-l="uk">УКР</button><button data-l="en">ENG</button></div>
 </div></header>
@@ -1438,8 +1462,20 @@ loadData();
 </div>
   <p class="foot" data-i18n="ch8Foot"></p>
 </section>
+<section id="feedback" class="wrap feedback">
+  <h2 data-i18n="feedbackTitle"></h2>
+  <p class="lede" data-i18n="feedbackLede"></p>
+  <div class="feedback-frame">
+    <iframe data-tally-src="https://tally.so/embed/zEDPW1?alignLeft=1&amp;hideTitle=1&amp;transparentBackground=1&amp;dynamicHeight=1"
+      loading="lazy" width="100%" height="900" title="NMT project feedback / Відгук про проєкт НМТ"></iframe>
+  </div>
+  <p class="feedback-link"><a href="https://tally.so/r/zEDPW1" target="_blank" rel="noopener noreferrer" data-i18n="feedbackDirect"></a></p>
+</section>
 </main>
 <footer class="wrap" data-i18n="footer"></footer>
+<script>
+(()=>{const d=document,w="https://tally.so/widgets/embed.js",v=()=>{if(typeof Tally!=="undefined"){Tally.loadEmbeds();return;}d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach(e=>{e.src=e.dataset.tallySrc;});};if(typeof Tally!=="undefined")v();else if(!d.querySelector('script[src="'+w+'"]')){const s=d.createElement("script");s.src=w;s.onload=v;s.onerror=v;d.body.appendChild(s);}})();
+</script>
 
 <script>/**
 * plotly.js v2.35.2
@@ -1459,8 +1495,14 @@ const SUBJ_NAMES = {
   en:{Ukr:'Ukrainian',Math:'Mathematics',Hist:'History of Ukraine',Eng:'English',Deu:'German',Bio:'Biology',Geo:'Geography',Phys:'Physics',UkrLit:'Ukrainian literature',Chem:'Chemistry',Spa:'Spanish',Fra:'French'}};
 
 let LANG = 'uk';
-try { const q = new URLSearchParams(location.search).get('lang'); const s = localStorage.getItem('nmt_lang');
-      LANG = (q==='en'||q==='uk') ? q : (s==='en'||s==='uk') ? s : 'uk'; } catch(e){}
+const languageSharePath = l => new URL(`${l}/`, document.querySelector('meta[property="og:url"]').content).pathname;
+const requestedLang = new URLSearchParams(location.search).get('lang');
+if (requestedLang==='en'||requestedLang==='uk') {
+  LANG = requestedLang;
+  history.replaceState(null, '', languageSharePath(requestedLang) + location.hash);
+} else {
+  try { const savedLang = localStorage.getItem('nmt_lang'); if (savedLang==='en'||savedLang==='uk') LANG=savedLang; } catch(e){}
+}
 const loc = () => LANG==='uk' ? 'uk-UA' : 'en-US';
 const fmt = n => n==null ? '\u2014' : Math.round(n).toLocaleString(loc());
 const num = (x,d=1) => x==null ? '\u2014' : x.toLocaleString(loc(),{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -1495,6 +1537,11 @@ function ctryTop8(){
 }
 const TOP8 = ctryTop8();
 function noshowRows(yr){ return DATA.countries.filter(r=>r.year===yr&&r.n>=100); }
+function abroadNoshowRate(yr){
+  const rows = DATA.countries.filter(r=>r.year===yr);
+  const total = rows.reduce((sum,r)=>sum+r.n,0);
+  return total ? rows.reduce((sum,r)=>sum+r.n*r.noshow,0)/total : 0;
+}
 
 const I18N = {
 uk:{
@@ -1540,9 +1587,9 @@ uk:{
  f2b_call:()=>`≤18, поточного року: ${fmt(K.cur18_22)} → ${fmt(K.cur18_26)} (${signed(K.cur18Chg,1,'%')})`,
  yAbroad:`Зареєстровані за кордоном`,
  f2c_t:()=>{const r=noshowRows(2026), d=DATA.domestic_noshow.find(x=>x.year===2026).dom; return `У 2026 році в ${r.filter(x=>x.noshow>d).length} із ${r.length} країн показник неявки перевищував рівень в Україні (${num(d)}%)`;},
- f2c_s:`Частка зареєстрованих, які не з’явилися на жоден із зареєстрованих блоків. Країни, де зареєстровано щонайменше 100 учасників. Пунктир — Україна.`,
+ f2c_s:`Частка зареєстрованих, які не з’явилися на жоден із зареєстрованих блоків. Країни, де зареєстровано щонайменше 100 учасників. Пунктирні лінії — Україна та середній показник за кордоном.`,
  f2c_f:`У файлах 2023 і 2024 років немає записів про неявку, тож показник доступний лише для 2022, 2025 та 2026 років. У 2022 році всі учасники за кордоном мають одну категорію.`,
- domCall:`Україна`, noshowX:`Неявка, %`,
+ domCall:`Україна`, abrCall:`За кордоном`, noshowX:`Неявка, %`,
  ch3Kick:`Одна школа — два світи (порівняння шкіл)`,
  ch3H:()=>`У порівнюваних школах медіани за кордоном і в Україні з української мови, математики, історії та англійської відрізняються не більше ніж на ${num(D3.maxMain)} б.`,
  ch3Lede:()=>`Порівняння враховує лише школи, де щонайменше ${D3.minN} випускників поточного року складали тест в Україні та щонайменше ${D3.minN} — за кордоном у тому ж році: ${fmt(D3.nSch)} шкільних років, ${fmt(D3.stH)} учнів в Україні та ${fmt(D3.stA)} за кордоном. Так якість школи залишається однаковою для обох груп. Медіани рахуємо за балами учасників, які подолали поріг.`,
@@ -1643,6 +1690,7 @@ uk:{
  th6:{group:`Група`,n:`n`,balanced:`Збалансований`,stem:`STEM-пік`,hum:`Гуманіт. пік`,elec:`Предметник`,mixed:`Змішаний`},
  f6c_f:`Збалансований: розкид ≤ 15 б. STEM-пік: нахил ≥ 20 і математика найвища. Гуманіт. пік: нахил ≤ −20 і Укр чи Іст перевищує Мат на ≥ 20. Предметник: предмет за вибором − середнє 3 обов'язкових ≥ 20. Змішаний: решта.`,
  nav7:`Розділ 7`, nav8:`Розділ 8`,
+ navFeedback:`Відгук`,
  ch7Kick:`Приватні школи: чи краща якість?`,
  ch7H:`Приватні школи (без онлайн) випереджають міські на ~4 бали медіани, але розрив здебільшого пояснюється добором учнів`,
  ch7Lede:`Порівняння шкіл за типом засновника: приватні, міські, держ./обл. спеціалізовані та сільські/громадські. Коледжі та ПТУ виключено. Мінімум 10 випускників. Великі онлайн-школи (Оптіма, Атмосферна та ін.) виділено окремо, бо працюють на масовість, а не на якість.`,
@@ -1668,6 +1716,9 @@ uk:{
  ch8H:`Найкращі школи України за результатами НМТ 2022–2026`,
  ch8Lede:`Повний інтерактивний рейтинг шкіл за результатами НМТ. Пошук за назвою, фільтри за областю, типом засновника, предметом. Порівняння років та динаміка кожної школи.`,
  ch8Foot:`Дані: відкриті файли УЦОЯО про НМТ 2022–2026, лише випускники поточного року.`,
+ feedbackTitle:`Залиште відгук`,
+ feedbackLede:`Який розділ був найцікавішим, а який — найменш цікавим? Поділіться враженнями, щоб допомогти покращити проєкт. Електронна пошта необов’язкова.`,
+ feedbackDirect:`Відкрити форму окремо`,
  footer:`Дані: відкриті файли НМТ 2022–2026. Усі показники — описові; причини змін у даних не вимірюються.`
 },
 en:{
@@ -1713,9 +1764,9 @@ en:{
  f2b_call:()=>`≤18, current-year: ${fmt(K.cur18_22)} → ${fmt(K.cur18_26)} (${signed(K.cur18Chg,1,'%')})`,
  yAbroad:`Registered abroad`,
  f2c_t:()=>{const r=noshowRows(2026), d=DATA.domestic_noshow.find(x=>x.year===2026).dom; return `In 2026, ${r.filter(x=>x.noshow>d).length} of ${r.length} host countries had a no-show rate above Ukraine’s ${num(d)}%`;},
- f2c_s:`Share of registered participants who did not appear for any registered block. Host countries with at least 100 registrations. Dashed line = Ukraine.`,
+ f2c_s:`Share of registered participants who did not appear for any registered block. Host countries with at least 100 registrations. Dashed lines = Ukraine and the weighted average abroad.`,
  f2c_f:`The 2023 and 2024 files contain no no-show records, so the rate is available for 2022, 2025 and 2026 only. In 2022 all participants abroad share one label.`,
- domCall:`Ukraine`, noshowX:`No-show, %`,
+ domCall:`Ukraine`, abrCall:`Abroad`, noshowX:`No-show, %`,
  ch3Kick:`Same school, two worlds (matched schools)`,
  ch3H:()=>`In matched schools, abroad and home medians in Ukrainian, Math, History and English differ by at most ${num(D3.maxMain)} points`,
  ch3Lede:()=>`The comparison keeps only schools with at least ${D3.minN} current-year graduates who sat the exam in Ukraine and at least ${D3.minN} who sat it abroad in the same year: ${fmt(D3.nSch)} school-years, ${fmt(D3.stH)} students at home and ${fmt(D3.stA)} abroad. This holds school quality constant for both groups. Medians use the scores of participants who passed the threshold.`,
@@ -1816,6 +1867,7 @@ en:{
  th6:{group:`Group`,n:`n`,balanced:`Balanced`,stem:`STEM Spike`,hum:`Hum. Spike`,elec:`Elec. Specialist`,mixed:`Mixed`},
  f6c_f:`Balanced: spread ≤ 15. STEM Spike: tilt ≥ 20 and Math is highest. Hum. Spike: tilt ≤ −20 and Ukr or Hist exceeds Math by ≥ 20. Specialist: elective − mean of 3 mandatory ≥ 20. Mixed: everything else.`,
  nav7:`Chapter 7`, nav8:`Chapter 8`,
+ navFeedback:`Feedback`,
  ch7Kick:`Private schools: is the quality better?`,
  ch7H:`Private schools (excl. online) lead municipal ones by ~4 median points, but the gap is largely explained by student selection`,
  ch7Lede:`Comparison of schools by founder type: private, municipal, state/regional specialized, and rural/hromada. Colleges and vocational schools excluded. Minimum 10 graduates. Large online schools (Optima, Atmosferna, etc.) are shown separately — they operate for scale, not quality.`,
@@ -1841,6 +1893,9 @@ en:{
  ch8H:`Ukraine's best schools by NMT results, 2022–2026`,
  ch8Lede:`Full interactive school ranking by NMT results. Search by name, filter by oblast, founder type, subject. Year-over-year comparison and individual school trend.`,
  ch8Foot:`Source: open data from the Ukrainian Center for Educational Quality Assessment, NMT 2022–2026, current-year graduates only.`,
+ feedbackTitle:`Share your feedback`,
+ feedbackLede:`Which section did you find most and least interesting? Tell us what you think to help improve the project. Email is optional.`,
+ feedbackDirect:`Open the form separately`,
  footer:`Data: open NMT files 2022–2026. All figures are descriptive; the data do not measure the causes of the changes.`
 }};
 const t = k => { const v = I18N[LANG][k]; return typeof v==='function' ? v() : v; };
@@ -1974,20 +2029,25 @@ function draw2B(){
 }
 function draw2C(){
   const yr = ST.yr2c, nr = narrow();
-  const rows = noshowRows(yr).sort((a,b)=>b.noshow-a.noshow), dom = DATA.domestic_noshow.find(r=>r.year===yr).dom;
+  const rows = noshowRows(yr).sort((a,b)=>b.noshow-a.noshow), dom = DATA.domestic_noshow.find(r=>r.year===yr).dom, abr = abroadNoshowRate(yr);
   document.getElementById('f2c_t').innerHTML = t('f2c_t');
   const names = rows.map(ctryRow);
   const sx=[], sy=[]; rows.forEach((r,i)=>{ sx.push(0,r.noshow,null); sy.push(names[i],names[i],null); });
-  const xmax = Math.max(dom,...rows.map(r=>r.noshow));
+  const xmax = Math.max(dom,abr,...rows.map(r=>r.noshow));
   const tr = [
     {type:'scatter',mode:'lines',x:sx,y:sy,line:{color:'#cbd5e1',width:2},hoverinfo:'skip',showlegend:false},
     {type:'scatter',mode:'markers+text',x:rows.map(r=>r.noshow),y:names,marker:{size:11,color:rows.map(r=>r.noshow>dom?C.abroad:C.muted),line:{color:'#fff',width:1}},
      text:rows.map(r=>`${num(r.noshow)}%`+(nr?'':` · n=${fmt(r.n)}`)),textposition:'middle right',textfont:{size:11},
      customdata:rows.map(r=>`${num(r.noshow)}% (n=${fmt(r.n)})`),hovertemplate:`%{y}: %{customdata}<extra></extra>`,showlegend:false}];
+  const shapes = [{type:'line',x0:dom,x1:dom,y0:0,y1:1,yref:'paper',line:{color:C.home,dash:'dash',width:2}}];
+  const ann = [{x:dom,xref:'x',y:1,yref:'paper',yanchor:'bottom',showarrow:false,font:{color:C.home,size:12},text:`<b>${t('domCall')} ${num(dom)}%</b>`}];
+  if (abr > 0) {
+    shapes.push({type:'line',x0:abr,x1:abr,y0:0,y1:1,yref:'paper',line:{color:C.abroad,dash:'dash',width:2}});
+    ann.push({x:abr,xref:'x',y:0.95,yref:'paper',yanchor:'bottom',showarrow:false,font:{color:'#92400e',size:12},text:`<b>${t('abrCall')} ${num(abr)}%</b>`});
+  }
   Plotly.react('c2c', tr, LAY({height:Math.max(200,rows.length*23+90),margin:{l:nr?120:170,r:30,t:44,b:46},
     xaxis:AX({range:[0,xmax*1.3],ticksuffix:'%',title:{text:t('noshowX'),standoff:6}}), yaxis:AX({autorange:'reversed',gridcolor:'#fff',tickfont:{size:11.5}}),
-    shapes:[{type:'line',x0:dom,x1:dom,y0:0,y1:1,yref:'paper',line:{color:C.home,dash:'dash',width:2}}],
-    annotations:[{x:dom,xref:'x',y:1,yref:'paper',yanchor:'bottom',showarrow:false,font:{color:C.home,size:12},text:`<b>${t('domCall')} ${num(dom)}%</b>`}]}), CFG);
+    shapes:shapes, annotations:ann}), CFG);
 }
 
 /* ================= Chapter 3 ================= */
@@ -2629,7 +2689,7 @@ function draw7(){
 }
 
 function renderAll(){ applyText(); fillSelects(); drawKPIs(); draw1A(); draw1B(); draw1C(); draw2A(); draw2B(); draw2C(); draw3(); draw4A(); draw4B(); draw5A(); draw5B(); draw5C(); draw6A(); draw6B(); draw6C(); draw7(); }
-function setLang(l){ LANG=l; try{localStorage.setItem('nmt_lang',l); const u=new URL(location.href); u.searchParams.set('lang',l); history.replaceState(null,'',u);}catch(e){} renderAll(); }
+function setLang(l){ LANG=l; try{localStorage.setItem('nmt_lang',l);}catch(e){} history.replaceState(null,'',languageSharePath(l)+location.hash); renderAll(); }
 function bindSeg(id,key,fn){ document.querySelectorAll(`#${id} button`).forEach(b=>b.onclick=()=>{ ST[key]=b.dataset.v; syncSeg(id,key); fn(); }); }
 
 decode3();
