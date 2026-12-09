@@ -1,0 +1,26 @@
+# Ukraine's NMT 2022–2026: Interactive Data Explorer
+
+> A free, non-commercial exploration of open Ukrainian National Multi-subject Test (NMT) data from 2022–2026, published by the Ukrainian Center for Educational Quality Assessment.
+
+## Readable project summaries
+
+- [English summary and findings](https://makschekulaev.github.io/nmt-data/en/)
+- [Український опис і результати](https://makschekulaev.github.io/nmt-data/uk/)
+- [Interactive data explorer](https://makschekulaev.github.io/nmt-data/)
+
+## Project resources
+
+- [Source code and analysis](https://github.com/MaksChekulaev/nmt-data)
+- [Exploration report](https://makschekulaev.github.io/nmt-data/exploration_report.md)
+
+## Key findings
+
+- Registrations inside Ukraine rose from 206,713 in 2022 to 341,319 in 2026 (+65.1%).
+- Registrations abroad fell from 27,391 in 2022 to 18,662 in 2026 (−31.9%).
+- In 2026, the weighted no-show rate was about 17.0% abroad and 8.0% inside Ukraine.
+
+## Data notes
+
+- The source files cover 2022–2026; each row represents one registered participant.
+- No-show records are absent from the 2023 and 2024 files, so no-show rates are available only for 2022, 2025, and 2026.
+- The project is descriptive; observed trends do not establish their causes.

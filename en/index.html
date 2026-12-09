@@ -11,6 +11,10 @@
 <meta property="og:title" content="Ukraine’s NMT 2022–2026: Interactive Data Explorer">
 <meta property="og:description" content="Explore Ukraine’s NMT open data: score profiles, regional trends and school results from 2022–2026. Free interactive project.">
 <meta property="og:url" content="https://makschekulaev.github.io/nmt-data/en/">
+<link rel="canonical" href="https://makschekulaev.github.io/nmt-data/en/">
+<link rel="alternate" hreflang="en" href="https://makschekulaev.github.io/nmt-data/en/">
+<link rel="alternate" hreflang="uk" href="https://makschekulaev.github.io/nmt-data/uk/">
+<link rel="alternate" hreflang="x-default" href="https://makschekulaev.github.io/nmt-data/">
 <meta property="og:image" content="https://makschekulaev.github.io/nmt-data/social-preview-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,9 +24,56 @@
 <meta name="twitter:description" content="Explore Ukraine’s NMT open data: score profiles, regional trends and school results from 2022–2026. Free interactive project.">
 <meta name="twitter:image" content="https://makschekulaev.github.io/nmt-data/social-preview-en.png">
 <title>Ukraine’s NMT 2022–2026: Interactive Data Explorer</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Ukraine’s NMT 2022–2026: Interactive Data Explorer",
+  "url": "https://makschekulaev.github.io/nmt-data/en/",
+  "description": "An interactive, non-commercial exploration of Ukraine’s National Multi-subject Test open data from 2022 to 2026.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "isAccessibleForFree": true,
+  "inLanguage": "en"
+}
+</script>
+<style>
+  body{max-width:780px;margin:0 auto;padding:32px 20px;color:#334155;font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+  h1,h2{color:#0f172a;line-height:1.25}
+  h1{font-size:clamp(2rem,5vw,3rem)}
+  h2{margin-top:2rem}
+  a{color:#1d4ed8}
+  .primary-link{display:inline-block;padding:9px 14px;border-radius:6px;background:#1d4ed8;color:#fff;text-decoration:none;font-weight:600}
+</style>
 </head>
 <body>
-<p>Opening the English version… <a href="../">Continue to the NMT data explorer</a></p>
-<script>try{localStorage.setItem('nmt_lang','en');}catch(e){}window.location.replace('../');</script>
+<main>
+  <h1>Ukraine’s NMT 2022–2026: Interactive Data Explorer</h1>
+  <p>This free, non-commercial project explores open results from Ukraine’s National Multi-subject Test (NMT), published by the Ukrainian Center for Educational Quality Assessment. It covers registrations, attendance, participant profiles, test languages, regional movement, school comparisons, score patterns, and school results.</p>
+  <p><a class="primary-link" href="../?lang=en">Open the interactive data explorer</a></p>
+  <p><a href="../uk/">Українська версія</a> · <a href="https://github.com/MaksChekulaev/nmt-data">Source code and analysis</a></p>
+
+  <h2>Selected findings</h2>
+  <ul>
+    <li>Registrations inside Ukraine rose from 206,713 in 2022 to 341,319 in 2026 (+65.1%).</li>
+    <li>Registrations abroad fell from 27,391 to 18,662 over the same period (−31.9%). The data show the change, not why it happened.</li>
+    <li>In 2026, the weighted no-show rate was about 17.0% abroad and 8.0% inside Ukraine. The source files do not record no-shows in 2023 or 2024.</li>
+  </ul>
+
+  <h2>What the explorer covers</h2>
+  <ol>
+    <li>Registration trends and participant demographics.</li>
+    <li>Changes by host country and participant cohort abroad.</li>
+    <li>Score comparisons between Ukraine and abroad within the same schools.</li>
+    <li>Students taking the test outside their school’s region in Ukraine.</li>
+    <li>Hungarian-, Romanian-, and Polish-language test tracks.</li>
+    <li>Score profiles and patterns across test subjects.</li>
+    <li>School comparisons by ownership and location.</li>
+    <li>An interactive school ranking with filters and year comparisons.</li>
+  </ol>
+
+  <h2>Sources and limitations</h2>
+  <p>The analysis uses open NMT files for 2022–2026 from the Ukrainian Center for Educational Quality Assessment. Each source row represents a registered participant. The files and exam structure change over time, and some measures are not comparable across all years; no-show data are available only for 2022, 2025, and 2026. These are descriptive analyses and do not establish the causes of observed changes.</p>
+</main>
 </body>
 </html>

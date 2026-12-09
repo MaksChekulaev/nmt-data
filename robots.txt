@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://makschekulaev.github.io/nmt-data/sitemap.xml
